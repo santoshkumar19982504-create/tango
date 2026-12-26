@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account, profile metadata, coin wallet balance, diamonds earned, and daily claim state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "User display name shown in chats and profile." },
+        "handle": { "type": "string", "description": "Public handle starting with @." },
+        "bio": { "type": "string", "description": "Short creator or fan bio." },
+        "city": { "type": "string", "description": "Indian city for nearby stream matching." },
+        "language": { "type": "string", "description": "Preferred streaming language." },
+        "photoUrl": { "type": "string", "description": "Optional Google profile photo URL." },
+        "coins": { "type": "integer", "description": "Spendable Mela Coins balance." },
+        "diamonds": { "type": "integer", "description": "Earned creator diamonds balance." },
+        "fanLevel": { "type": "integer", "description": "Viewer/creator level from 1 to 100." },
+        "totalGifted": { "type": "integer", "description": "Cumulative coins spent on virtual gifts." },
+        "followingCount": { "type": "integer", "description": "Cached number of followed creators." },
+        "lastDailyClaimDay": { "type": "string", "description": "Optional ISO date string (YYYY-MM-DD) of last daily coin bonus." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "handle", "bio", "city", "language", "coins", "diamonds", "fanLevel", "totalGifted", "followingCount", "createdAt", "updatedAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Creator followed by the user.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "creatorCity": { "type": "string" },
+        "creatorCategory": { "type": "string" },
+        "creatorAvatarKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["creatorId", "creatorName", "creatorCity", "creatorCategory", "creatorAvatarKey", "createdAt"]
+    },
+    "CoinTransaction": {
+      "title": "CoinTransaction",
+      "description": "Immutable coin wallet ledger record for gifts, demo recharges, and bonuses.",
+      "type": "object",
+      "properties": {
+        "txType": { "type": "string", "enum": ["GIFT_SENT", "RECHARGE", "DAILY_BONUS", "DIAMOND_EARNED", "WELCOME_BONUS"] },
+        "title": { "type": "string" },
+        "coinsAmount": { "type": "integer" },
+        "direction": { "type": "string", "enum": ["CREDIT", "DEBIT"] },
+        "targetName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["txType", "title", "coinsAmount", "direction", "createdAt"]
+    },
+    "ShowcaseMessage": {
+      "title": "ShowcaseMessage",
+      "description": "User-authored chat or gift announcement sent inside featured showcase live rooms.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderLevel": { "type": "integer" },
+        "body": { "type": "string" },
+        "msgType": { "type": "string", "enum": ["CHAT", "GIFT", "SYSTEM"] },
+        "giftName": { "type": "string" },
+        "giftCoins": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["roomId", "senderId", "senderName", "senderLevel", "body", "msgType", "giftCoins", "createdAt"]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Active or ended user-broadcast live stream room.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "city": { "type": "string" },
+        "language": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "PK_BATTLE", "AUDIO_PARTY"] },
+        "status": { "type": "string", "enum": ["live", "ended"] },
+        "avatarKey": { "type": "string" },
+        "viewerCount": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "giftCoins": { "type": "integer" },
+        "pkScoreA": { "type": "integer" },
+        "pkScoreB": { "type": "integer" },
+        "pkOpponentName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["hostId", "hostName", "title", "category", "city", "language", "mode", "status", "avatarKey", "viewerCount", "likesCount", "giftCoins", "pkScoreA", "pkScoreB", "createdAt", "updatedAt"]
+    },
+    "StreamMessage": {
+      "title": "StreamMessage",
+      "description": "Real-time public chat or gift event inside a user-broadcast live stream.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderLevel": { "type": "integer" },
+        "body": { "type": "string" },
+        "msgType": { "type": "string", "enum": ["CHAT", "GIFT", "SYSTEM"] },
+        "roomVisibility": { "type": "string", "enum": ["public"] },
+        "giftName": { "type": "string" },
+        "giftCoins": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["senderId", "senderName", "senderLevel", "body", "msgType", "roomVisibility", "giftCoins", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Owner-only user profile and wallet document."
+    },
+    "/users/{userId}/follows/{creatorId}": {
+      "schema": { "$ref": "Follow" },
+      "description": "Creators followed by the user."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "CoinTransaction" },
+      "description": "Append-only wallet coin transaction ledger."
+    },
+    "/users/{userId}/showcaseMessages/{messageId}": {
+      "schema": { "$ref": "ShowcaseMessage" },
+      "description": "User's persisted chat and gift messages sent inside curated showcase rooms."
+    },
+    "/streams/{streamId}": {
+      "schema": { "$ref": "LiveStream" },
+      "description": "Live broadcast rooms created via Go Live studio."
+    },
+    "/streams/{streamId}/messages/{messageId}": {
+      "schema": { "$ref": "StreamMessage" },
+      "description": "Public live chat and gift announcements inside a broadcast room."
+    }
+  }
+}

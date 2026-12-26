@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mela Live</string>
+    <string name="nav_discover">Live Streams</string>
+    <string name="nav_battles">PK Battles</string>
+    <string name="nav_following">Creators</string>
+    <string name="nav_profile">Wallet</string>
+    <string name="action_go_live">Go Live</string>
+    <string name="auth_title">Mela Live</string>
+    <string name="auth_subtitle">India\'s stage for live music, PK battles, desi chat, and instant celebrations.</string>
+    <string name="auth_google_button">Sign in with Google</string>
+    <string name="wallet_title">Mela Wallet</string>
+    <string name="wallet_demo_notice">Demo coin packs only — no real payment is charged.</string>
+    <string name="permission_camera_rationale">Allow camera and microphone access to broadcast your live studio preview.</string>
+</resources>
